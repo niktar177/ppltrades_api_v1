@@ -94,7 +94,7 @@ c = PPLTradesClient(api_key="секрет", config=config)
 
 | Параметр | По умолчанию | Описание |
 |---|---|---|
-| `base_url` | `https://ppltrades.pages.dev` | Адрес сервера |
+| `base_url` | `https://ppltrades.pages.dev` | Только HTTPS, без редиректов |
 | `timeout` | `30.0` | Таймаут HTTP-запроса (сек) |
 | `user_agent` | `ppltrades-python/0.2` | User-Agent |
 | `max_retries` | `5` | Максимум повторов |
