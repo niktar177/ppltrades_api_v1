@@ -34,11 +34,18 @@ _STATUS_MAP = {
 }
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Не пересылаем ключ или тело запроса по адресу из Location.
+        return None
+
+
 class HttpClient:
     """HTTP-обёртка с ретраями, разбором ошибок и клиентским лимитером."""
 
     def __init__(self, config: ClientConfig):
         self.config = config
+        self._opener = urllib.request.build_opener(_NoRedirect())
         self._limiter = RateLimiter(config.rate_limit_per_minute)
 
     def request(
@@ -95,7 +102,7 @@ class HttpClient:
         """Один сетевой вызов без повторов. Поднимает типизированные ошибки."""
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=self.config.timeout) as resp:
+            with self._opener.open(req, timeout=self.config.timeout) as resp:
                 raw = resp.read()
                 if not raw:
                     return None
@@ -104,7 +111,10 @@ class HttpClient:
                 except _json.JSONDecodeError:
                     return raw.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
-            self._raise_http_error(e)
+            with e:
+                if 300 <= e.code < 400:
+                    raise BadRequestError(e.code, "Перенаправление запрещено. Проверьте base_url") from e
+                self._raise_http_error(e)
         except (socket.timeout, TimeoutError) as e:
             raise NetworkError(f"Таймаут: {e}") from e
         except urllib.error.URLError as e:
