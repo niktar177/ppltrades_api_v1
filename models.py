@@ -17,12 +17,56 @@ class PriceInfo:
     key: str
     price: float
 
+@dataclass
+class PriceWindow:
+    min: Optional[float] = None
+    avg: Optional[float] = None
+    median: Optional[float] = None
+    n: Optional[int] = None
+    sources: Optional[int] = None
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class PriceStats:
+    """Статистика цены товара по окнам (day/week/...)."""
+    windows: Dict[str, PriceWindow] = field(default_factory=dict)
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+    def window(self, name: str) -> Optional[PriceWindow]:
+        return self.windows.get(name)
+
+    def as_float(
+            self,
+            prefer: Tuple[str, ...] = ("week", "day", "month", "week_prev", "day_prev", "month_prev"),
+            field: str = "avg",
+    ) -> Optional[float]:
+        """Выбрать одно число: первое доступное окно из prefer, поле field → median → min."""
+        def pick(w: PriceWindow):
+            v = getattr(w, field, None)
+            if v is not None:
+                return v
+            if w.median is not None:
+                return w.median
+            return w.min
+
+        for name in prefer:
+            w = self.windows.get(name)
+            if w is not None:
+                v = pick(w)
+                if v is not None:
+                    return float(v)
+        for w in self.windows.values():
+            v = pick(w)
+            if v is not None:
+                return float(v)
+        return None
 
 @dataclass
 class PricesResponse:
     generated_at: int
     unit: str
-    items: Dict[str, float]  # ключ товара -> цена в алмазах за предмет
+    items: Dict[str, Any]
 
 
 @dataclass

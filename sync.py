@@ -76,9 +76,9 @@ class LocalMarket:
             data = json.load(f)
         lots: Dict[BarrelKey, Dict[str, Any]] = {}
         for item in data.get("lots", []):
-            k = tuple(item["key"])
-            lots[k] = item["value"]
-        return cls(lots=lots, cursor=data.get("cursor", 0), state_path=path)
+            k = item["key"]
+            lots[(str(k[0]), str(k[1]), int(k[2]), int(k[3]), int(k[4]))] = item["value"]
+        return cls(lots=lots, cursor=int(data.get("cursor", 0)), state_path=path)
 
 
 class MarketSync:
@@ -99,13 +99,17 @@ class MarketSync:
         """Применить все доступные страницы. Вернуть число применённых изменений."""
         applied = 0
         while True:
-            page = self.client.market_changes(after=self.state.cursor, limit=self.page_limit)
+            page = self.client.market_changes(
+                after=self.state.cursor, limit=self.page_limit
+            )
             for ch in page.changes:
                 self.state.apply(ch)
                 applied += 1
-            # Курсор сохраняется ПОСЛЕ применения всей страницы.
+
+            prev = self.state.cursor
             self.state.cursor = page.next_cursor
-            if not page.has_more:
+            # Нет прогресса (hasMore=true, но курсор тот же) — выходим.
+            if not page.has_more or self.state.cursor == prev:
                 break
         self.state.save()
         return applied

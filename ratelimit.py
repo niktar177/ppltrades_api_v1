@@ -20,15 +20,16 @@ class RateLimiter:
 
     def acquire(self, tokens: int = 1) -> None:
         """Забрать tokens токенов; если не хватает — подождать нужное время."""
-        with self.lock:
-            now = time.monotonic()
-            self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.fill_rate)
-            self.last = now
-            if self.tokens >= tokens:
-                self.tokens -= tokens
-                return
-            wait = (tokens - self.tokens) / self.fill_rate
-        time.sleep(wait)
-        with self.lock:
-            self.tokens = 0.0
-            self.last = time.monotonic()
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                self.tokens = min(
+                    self.capacity,
+                    self.tokens + (now - self.last) * self.fill_rate,
+                    )
+                self.last = now
+                if self.tokens >= tokens:
+                    self.tokens -= tokens
+                    return
+                wait = (tokens - self.tokens) / self.fill_rate
+            time.sleep(wait)

@@ -1,0 +1,3420 @@
+{
+  "schema_version": "1.0.0",
+  "game": {
+    "edition": "Java Edition",
+    "target_versions": "1.21.x (vanilla; survival enchantment/potion catalogue)",
+    "language_aliases": [
+      "ru_RU",
+      "en_US"
+    ]
+  },
+  "notes": [
+    "Это словарь для распознавания стандартных ванильных названий. Ресурс-паки, серверные плагины, пользовательские имена, кастомные эффекты и моды могут добавлять или менять строки.",
+    "У зелий item_id обозначает форму предмета, potion_id — значение компонента minecraft:potion_contents.",
+    "У зачарованных книг item_id всегда minecraft:enchanted_book; конкретное зачарование и уровень хранятся в minecraft:stored_enchantments.",
+    "Римские числа перечислены для стандартных максимальных уровней выживания. Команды, датапаки и моды могут задавать уровни выше максимума; таблица roman_numerals покрывает I–L.",
+    "Длительности указаны для стандартных обычных зелий; для взрывных и туманных зелий фактическая длительность/сила эффекта зависит от механики попадания и облака."
+  ],
+  "roman_numerals": {
+    "1": "I",
+    "2": "II",
+    "3": "III",
+    "4": "IV",
+    "5": "V",
+    "6": "VI",
+    "7": "VII",
+    "8": "VIII",
+    "9": "IX",
+    "10": "X",
+    "11": "XI",
+    "12": "XII",
+    "13": "XIII",
+    "14": "XIV",
+    "15": "XV",
+    "16": "XVI",
+    "17": "XVII",
+    "18": "XVIII",
+    "19": "XIX",
+    "20": "XX",
+    "21": "XXI",
+    "22": "XXII",
+    "23": "XXIII",
+    "24": "XXIV",
+    "25": "XXV",
+    "26": "XXVI",
+    "27": "XXVII",
+    "28": "XXVIII",
+    "29": "XXIX",
+    "30": "XXX",
+    "31": "XXXI",
+    "32": "XXXII",
+    "33": "XXXIII",
+    "34": "XXXIV",
+    "35": "XXXV",
+    "36": "XXXVI",
+    "37": "XXXVII",
+    "38": "XXXVIII",
+    "39": "XXXIX",
+    "40": "XL",
+    "41": "XLI",
+    "42": "XLII",
+    "43": "XLIII",
+    "44": "XLIV",
+    "45": "XLV",
+    "46": "XLVI",
+    "47": "XLVII",
+    "48": "XLVIII",
+    "49": "XLIX",
+    "50": "L"
+  },
+  "potion_forms": {
+    "normal": "minecraft:potion",
+    "splash": "minecraft:splash_potion",
+    "lingering": "minecraft:lingering_potion"
+  },
+  "potions": [
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:water",
+      "effect_id": null,
+      "display_ru": "Бутылочка воды",
+      "display_en": "Water Bottle",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:water",
+      "effect_id": null,
+      "display_ru": "Взрывное зелье воды",
+      "display_en": "Splash Potion of Water",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:water",
+      "effect_id": null,
+      "display_ru": "Туманное зелье воды",
+      "display_en": "Lingering Potion of Water",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:mundane",
+      "effect_id": null,
+      "display_ru": "Мутное зелье",
+      "display_en": "Mundane Potion",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:mundane",
+      "effect_id": null,
+      "display_ru": "Взрывное зелье мутное",
+      "display_en": "Splash Potion of Mundane",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:mundane",
+      "effect_id": null,
+      "display_ru": "Туманное зелье мутное",
+      "display_en": "Lingering Potion of Mundane",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:thick",
+      "effect_id": null,
+      "display_ru": "Густое зелье",
+      "display_en": "Thick Potion",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:thick",
+      "effect_id": null,
+      "display_ru": "Взрывное зелье густое",
+      "display_en": "Splash Potion of Thick",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:thick",
+      "effect_id": null,
+      "display_ru": "Туманное зелье густое",
+      "display_en": "Lingering Potion of Thick",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:awkward",
+      "effect_id": null,
+      "display_ru": "Неловкое зелье",
+      "display_en": "Awkward Potion",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:awkward",
+      "effect_id": null,
+      "display_ru": "Взрывное зелье неловкое",
+      "display_en": "Splash Potion of Awkward",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:awkward",
+      "effect_id": null,
+      "display_ru": "Туманное зелье неловкое",
+      "display_en": "Lingering Potion of Awkward",
+      "duration": null,
+      "variant": "base"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:night_vision",
+      "effect_id": "minecraft:night_vision",
+      "display_ru": "Зелье ночное зрение",
+      "display_en": "Potion of Night Vision",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:night_vision",
+      "effect_id": "minecraft:night_vision",
+      "display_ru": "Взрывное зелье ночное зрение",
+      "display_en": "Splash Potion of Night Vision",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:night_vision",
+      "effect_id": "minecraft:night_vision",
+      "display_ru": "Туманное зелье ночное зрение",
+      "display_en": "Lingering Potion of Night Vision",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:night_vision",
+      "effect_id": "minecraft:night_vision",
+      "display_ru": "Зелье ночное зрение (8:00)",
+      "display_en": "Potion of Night Vision (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:night_vision",
+      "effect_id": "minecraft:night_vision",
+      "display_ru": "Взрывное зелье ночное зрение (8:00)",
+      "display_en": "Splash Potion of Night Vision (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:night_vision",
+      "effect_id": "minecraft:night_vision",
+      "display_ru": "Туманное зелье ночное зрение (8:00)",
+      "display_en": "Lingering Potion of Night Vision (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:invisibility",
+      "effect_id": "minecraft:invisibility",
+      "display_ru": "Зелье невидимость",
+      "display_en": "Potion of Invisibility",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:invisibility",
+      "effect_id": "minecraft:invisibility",
+      "display_ru": "Взрывное зелье невидимость",
+      "display_en": "Splash Potion of Invisibility",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:invisibility",
+      "effect_id": "minecraft:invisibility",
+      "display_ru": "Туманное зелье невидимость",
+      "display_en": "Lingering Potion of Invisibility",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:invisibility",
+      "effect_id": "minecraft:invisibility",
+      "display_ru": "Зелье невидимость (8:00)",
+      "display_en": "Potion of Invisibility (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:invisibility",
+      "effect_id": "minecraft:invisibility",
+      "display_ru": "Взрывное зелье невидимость (8:00)",
+      "display_en": "Splash Potion of Invisibility (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:invisibility",
+      "effect_id": "minecraft:invisibility",
+      "display_ru": "Туманное зелье невидимость (8:00)",
+      "display_en": "Lingering Potion of Invisibility (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Зелье прыгучесть",
+      "display_en": "Potion of Leaping",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Взрывное зелье прыгучесть",
+      "display_en": "Splash Potion of Leaping",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Туманное зелье прыгучесть",
+      "display_en": "Lingering Potion of Leaping",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Зелье прыгучесть (8:00)",
+      "display_en": "Potion of Leaping (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Взрывное зелье прыгучесть (8:00)",
+      "display_en": "Splash Potion of Leaping (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Туманное зелье прыгучесть (8:00)",
+      "display_en": "Lingering Potion of Leaping (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Зелье прыгучесть II",
+      "display_en": "Potion of Leaping II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Взрывное зелье прыгучесть II",
+      "display_en": "Splash Potion of Leaping II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:leaping",
+      "effect_id": "minecraft:jump_boost",
+      "display_ru": "Туманное зелье прыгучесть II",
+      "display_en": "Lingering Potion of Leaping II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:fire_resistance",
+      "effect_id": "minecraft:fire_resistance",
+      "display_ru": "Зелье огнестойкость",
+      "display_en": "Potion of Fire Resistance",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:fire_resistance",
+      "effect_id": "minecraft:fire_resistance",
+      "display_ru": "Взрывное зелье огнестойкость",
+      "display_en": "Splash Potion of Fire Resistance",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:fire_resistance",
+      "effect_id": "minecraft:fire_resistance",
+      "display_ru": "Туманное зелье огнестойкость",
+      "display_en": "Lingering Potion of Fire Resistance",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:fire_resistance",
+      "effect_id": "minecraft:fire_resistance",
+      "display_ru": "Зелье огнестойкость (8:00)",
+      "display_en": "Potion of Fire Resistance (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:fire_resistance",
+      "effect_id": "minecraft:fire_resistance",
+      "display_ru": "Взрывное зелье огнестойкость (8:00)",
+      "display_en": "Splash Potion of Fire Resistance (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:fire_resistance",
+      "effect_id": "minecraft:fire_resistance",
+      "display_ru": "Туманное зелье огнестойкость (8:00)",
+      "display_en": "Lingering Potion of Fire Resistance (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Зелье стремительность",
+      "display_en": "Potion of Swiftness",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Взрывное зелье стремительность",
+      "display_en": "Splash Potion of Swiftness",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Туманное зелье стремительность",
+      "display_en": "Lingering Potion of Swiftness",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Зелье стремительность (8:00)",
+      "display_en": "Potion of Swiftness (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Взрывное зелье стремительность (8:00)",
+      "display_en": "Splash Potion of Swiftness (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Туманное зелье стремительность (8:00)",
+      "display_en": "Lingering Potion of Swiftness (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Зелье стремительность II",
+      "display_en": "Potion of Swiftness II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Взрывное зелье стремительность II",
+      "display_en": "Splash Potion of Swiftness II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:swiftness",
+      "effect_id": "minecraft:speed",
+      "display_ru": "Туманное зелье стремительность II",
+      "display_en": "Lingering Potion of Swiftness II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Зелье замедление",
+      "display_en": "Potion of Slowness",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Взрывное зелье замедление",
+      "display_en": "Splash Potion of Slowness",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Туманное зелье замедление",
+      "display_en": "Lingering Potion of Slowness",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Зелье замедление (4:00)",
+      "display_en": "Potion of Slowness (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Взрывное зелье замедление (4:00)",
+      "display_en": "Splash Potion of Slowness (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Туманное зелье замедление (4:00)",
+      "display_en": "Lingering Potion of Slowness (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Зелье замедление II",
+      "display_en": "Potion of Slowness II",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Взрывное зелье замедление II",
+      "display_en": "Splash Potion of Slowness II",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:slowness",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Туманное зелье замедление II",
+      "display_en": "Lingering Potion of Slowness II",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:water_breathing",
+      "effect_id": "minecraft:water_breathing",
+      "display_ru": "Зелье подводное дыхание",
+      "display_en": "Potion of Water Breathing",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:water_breathing",
+      "effect_id": "minecraft:water_breathing",
+      "display_ru": "Взрывное зелье подводное дыхание",
+      "display_en": "Splash Potion of Water Breathing",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:water_breathing",
+      "effect_id": "minecraft:water_breathing",
+      "display_ru": "Туманное зелье подводное дыхание",
+      "display_en": "Lingering Potion of Water Breathing",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:water_breathing",
+      "effect_id": "minecraft:water_breathing",
+      "display_ru": "Зелье подводное дыхание (8:00)",
+      "display_en": "Potion of Water Breathing (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:water_breathing",
+      "effect_id": "minecraft:water_breathing",
+      "display_ru": "Взрывное зелье подводное дыхание (8:00)",
+      "display_en": "Splash Potion of Water Breathing (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:water_breathing",
+      "effect_id": "minecraft:water_breathing",
+      "display_ru": "Туманное зелье подводное дыхание (8:00)",
+      "display_en": "Lingering Potion of Water Breathing (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:healing",
+      "effect_id": "minecraft:instant_health",
+      "display_ru": "Зелье исцеление",
+      "display_en": "Potion of Healing",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:healing",
+      "effect_id": "minecraft:instant_health",
+      "display_ru": "Взрывное зелье исцеление",
+      "display_en": "Splash Potion of Healing",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:healing",
+      "effect_id": "minecraft:instant_health",
+      "display_ru": "Туманное зелье исцеление",
+      "display_en": "Lingering Potion of Healing",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:healing",
+      "effect_id": "minecraft:instant_health",
+      "display_ru": "Зелье исцеление II",
+      "display_en": "Potion of Healing II",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:healing",
+      "effect_id": "minecraft:instant_health",
+      "display_ru": "Взрывное зелье исцеление II",
+      "display_en": "Splash Potion of Healing II",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:healing",
+      "effect_id": "minecraft:instant_health",
+      "display_ru": "Туманное зелье исцеление II",
+      "display_en": "Lingering Potion of Healing II",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:harming",
+      "effect_id": "minecraft:instant_damage",
+      "display_ru": "Зелье урон",
+      "display_en": "Potion of Harming",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:harming",
+      "effect_id": "minecraft:instant_damage",
+      "display_ru": "Взрывное зелье урон",
+      "display_en": "Splash Potion of Harming",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:harming",
+      "effect_id": "minecraft:instant_damage",
+      "display_ru": "Туманное зелье урон",
+      "display_en": "Lingering Potion of Harming",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:harming",
+      "effect_id": "minecraft:instant_damage",
+      "display_ru": "Зелье урон II",
+      "display_en": "Potion of Harming II",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:harming",
+      "effect_id": "minecraft:instant_damage",
+      "display_ru": "Взрывное зелье урон II",
+      "display_en": "Splash Potion of Harming II",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:harming",
+      "effect_id": "minecraft:instant_damage",
+      "display_ru": "Туманное зелье урон II",
+      "display_en": "Lingering Potion of Harming II",
+      "duration": {
+        "formatted": "мгновенно",
+        "seconds": 0
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Зелье отравление",
+      "display_en": "Potion of Poison",
+      "duration": {
+        "formatted": "0:45",
+        "seconds": 45
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Взрывное зелье отравление",
+      "display_en": "Splash Potion of Poison",
+      "duration": {
+        "formatted": "0:45",
+        "seconds": 45
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Туманное зелье отравление",
+      "display_en": "Lingering Potion of Poison",
+      "duration": {
+        "formatted": "0:45",
+        "seconds": 45
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Зелье отравление (1:30)",
+      "display_en": "Potion of Poison (1:30)",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Взрывное зелье отравление (1:30)",
+      "display_en": "Splash Potion of Poison (1:30)",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Туманное зелье отравление (1:30)",
+      "display_en": "Lingering Potion of Poison (1:30)",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Зелье отравление II",
+      "display_en": "Potion of Poison II",
+      "duration": {
+        "formatted": "0:21",
+        "seconds": 21
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Взрывное зелье отравление II",
+      "display_en": "Splash Potion of Poison II",
+      "duration": {
+        "formatted": "0:21",
+        "seconds": 21
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:poison",
+      "effect_id": "minecraft:poison",
+      "display_ru": "Туманное зелье отравление II",
+      "display_en": "Lingering Potion of Poison II",
+      "duration": {
+        "formatted": "0:21",
+        "seconds": 21
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Зелье регенерация",
+      "display_en": "Potion of Regeneration",
+      "duration": {
+        "formatted": "0:45",
+        "seconds": 45
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Взрывное зелье регенерация",
+      "display_en": "Splash Potion of Regeneration",
+      "duration": {
+        "formatted": "0:45",
+        "seconds": 45
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Туманное зелье регенерация",
+      "display_en": "Lingering Potion of Regeneration",
+      "duration": {
+        "formatted": "0:45",
+        "seconds": 45
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Зелье регенерация (1:30)",
+      "display_en": "Potion of Regeneration (1:30)",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Взрывное зелье регенерация (1:30)",
+      "display_en": "Splash Potion of Regeneration (1:30)",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Туманное зелье регенерация (1:30)",
+      "display_en": "Lingering Potion of Regeneration (1:30)",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Зелье регенерация II",
+      "display_en": "Potion of Regeneration II",
+      "duration": {
+        "formatted": "0:22",
+        "seconds": 22
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Взрывное зелье регенерация II",
+      "display_en": "Splash Potion of Regeneration II",
+      "duration": {
+        "formatted": "0:22",
+        "seconds": 22
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:regeneration",
+      "effect_id": "minecraft:regeneration",
+      "display_ru": "Туманное зелье регенерация II",
+      "display_en": "Lingering Potion of Regeneration II",
+      "duration": {
+        "formatted": "0:22",
+        "seconds": 22
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Зелье сила",
+      "display_en": "Potion of Strength",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Взрывное зелье сила",
+      "display_en": "Splash Potion of Strength",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Туманное зелье сила",
+      "display_en": "Lingering Potion of Strength",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Зелье сила (8:00)",
+      "display_en": "Potion of Strength (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Взрывное зелье сила (8:00)",
+      "display_en": "Splash Potion of Strength (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Туманное зелье сила (8:00)",
+      "display_en": "Lingering Potion of Strength (8:00)",
+      "duration": {
+        "formatted": "8:00",
+        "seconds": 480
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Зелье сила II",
+      "display_en": "Potion of Strength II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Взрывное зелье сила II",
+      "display_en": "Splash Potion of Strength II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:strength",
+      "effect_id": "minecraft:strength",
+      "display_ru": "Туманное зелье сила II",
+      "display_en": "Lingering Potion of Strength II",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:weakness",
+      "effect_id": "minecraft:weakness",
+      "display_ru": "Зелье слабость",
+      "display_en": "Potion of Weakness",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:weakness",
+      "effect_id": "minecraft:weakness",
+      "display_ru": "Взрывное зелье слабость",
+      "display_en": "Splash Potion of Weakness",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:weakness",
+      "effect_id": "minecraft:weakness",
+      "display_ru": "Туманное зелье слабость",
+      "display_en": "Lingering Potion of Weakness",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:weakness",
+      "effect_id": "minecraft:weakness",
+      "display_ru": "Зелье слабость (4:00)",
+      "display_en": "Potion of Weakness (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:weakness",
+      "effect_id": "minecraft:weakness",
+      "display_ru": "Взрывное зелье слабость (4:00)",
+      "display_en": "Splash Potion of Weakness (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:weakness",
+      "effect_id": "minecraft:weakness",
+      "display_ru": "Туманное зелье слабость (4:00)",
+      "display_en": "Lingering Potion of Weakness (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Зелье черепашьей мощи",
+      "display_en": "Potion of Turtle Master",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Взрывное зелье черепашьей мощи",
+      "display_en": "Splash Potion of Turtle Master",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Туманное зелье черепашьей мощи",
+      "display_en": "Lingering Potion of Turtle Master",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Зелье черепашьей мощи (0:40)",
+      "display_en": "Potion of Turtle Master (0:40)",
+      "duration": {
+        "formatted": "0:40",
+        "seconds": 40
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Взрывное зелье черепашьей мощи (0:40)",
+      "display_en": "Splash Potion of Turtle Master (0:40)",
+      "duration": {
+        "formatted": "0:40",
+        "seconds": 40
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Туманное зелье черепашьей мощи (0:40)",
+      "display_en": "Lingering Potion of Turtle Master (0:40)",
+      "duration": {
+        "formatted": "0:40",
+        "seconds": 40
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Зелье черепашьей мощи II",
+      "display_en": "Potion of Turtle Master II",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Взрывное зелье черепашьей мощи II",
+      "display_en": "Splash Potion of Turtle Master II",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:turtle_master",
+      "effect_id": "minecraft:slowness",
+      "display_ru": "Туманное зелье черепашьей мощи II",
+      "display_en": "Lingering Potion of Turtle Master II",
+      "duration": {
+        "formatted": "0:20",
+        "seconds": 20
+      },
+      "variant": "усиленная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:slow_falling",
+      "effect_id": "minecraft:slow_falling",
+      "display_ru": "Зелье замедленное падение",
+      "display_en": "Potion of Slow Falling",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:slow_falling",
+      "effect_id": "minecraft:slow_falling",
+      "display_ru": "Взрывное зелье замедленное падение",
+      "display_en": "Splash Potion of Slow Falling",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:slow_falling",
+      "effect_id": "minecraft:slow_falling",
+      "display_ru": "Туманное зелье замедленное падение",
+      "display_en": "Lingering Potion of Slow Falling",
+      "duration": {
+        "formatted": "1:30",
+        "seconds": 90
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:slow_falling",
+      "effect_id": "minecraft:slow_falling",
+      "display_ru": "Зелье замедленное падение (4:00)",
+      "display_en": "Potion of Slow Falling (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:slow_falling",
+      "effect_id": "minecraft:slow_falling",
+      "display_ru": "Взрывное зелье замедленное падение (4:00)",
+      "display_en": "Splash Potion of Slow Falling (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:slow_falling",
+      "effect_id": "minecraft:slow_falling",
+      "display_ru": "Туманное зелье замедленное падение (4:00)",
+      "display_en": "Lingering Potion of Slow Falling (4:00)",
+      "duration": {
+        "formatted": "4:00",
+        "seconds": 240
+      },
+      "variant": "долгая"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:wind_charged",
+      "effect_id": "minecraft:wind_charged",
+      "display_ru": "Зелье ветрености",
+      "display_en": "Potion of Wind Charged",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:wind_charged",
+      "effect_id": "minecraft:wind_charged",
+      "display_ru": "Взрывное зелье ветрености",
+      "display_en": "Splash Potion of Wind Charged",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:wind_charged",
+      "effect_id": "minecraft:wind_charged",
+      "display_ru": "Туманное зелье ветрености",
+      "display_en": "Lingering Potion of Wind Charged",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:weaving",
+      "effect_id": "minecraft:weaving",
+      "display_ru": "Зелье плетения",
+      "display_en": "Potion of Weaving",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:weaving",
+      "effect_id": "minecraft:weaving",
+      "display_ru": "Взрывное зелье плетения",
+      "display_en": "Splash Potion of Weaving",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:weaving",
+      "effect_id": "minecraft:weaving",
+      "display_ru": "Туманное зелье плетения",
+      "display_en": "Lingering Potion of Weaving",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:oozing",
+      "effect_id": "minecraft:oozing",
+      "display_ru": "Зелье слизистости",
+      "display_en": "Potion of Oozing",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:oozing",
+      "effect_id": "minecraft:oozing",
+      "display_ru": "Взрывное зелье слизистости",
+      "display_en": "Splash Potion of Oozing",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:oozing",
+      "effect_id": "minecraft:oozing",
+      "display_ru": "Туманное зелье слизистости",
+      "display_en": "Lingering Potion of Oozing",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:potion",
+      "potion_id": "minecraft:infested",
+      "effect_id": "minecraft:infested",
+      "display_ru": "Зелье заражения",
+      "display_en": "Potion of Infested",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:splash_potion",
+      "potion_id": "minecraft:infested",
+      "effect_id": "minecraft:infested",
+      "display_ru": "Взрывное зелье заражения",
+      "display_en": "Splash Potion of Infested",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    },
+    {
+      "item_id": "minecraft:lingering_potion",
+      "potion_id": "minecraft:infested",
+      "effect_id": "minecraft:infested",
+      "display_ru": "Туманное зелье заражения",
+      "display_en": "Lingering Potion of Infested",
+      "duration": {
+        "formatted": "3:00",
+        "seconds": 180
+      },
+      "variant": "обычная"
+    }
+  ],
+  "enchanted_books": {
+    "item_id": "minecraft:enchanted_book",
+    "component": "minecraft:stored_enchantments",
+    "entries": [
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:protection",
+        "name_ru": "Защита",
+        "name_en": "Protection",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Защита I",
+            "display_en": "Protection I",
+            "aliases": [
+              "Защита 1",
+              "Protection 1",
+              "Защита i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Защита II",
+            "display_en": "Protection II",
+            "aliases": [
+              "Защита 2",
+              "Protection 2",
+              "Защита ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Защита III",
+            "display_en": "Protection III",
+            "aliases": [
+              "Защита 3",
+              "Protection 3",
+              "Защита iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Защита IV",
+            "display_en": "Protection IV",
+            "aliases": [
+              "Защита 4",
+              "Protection 4",
+              "Защита iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:fire_protection",
+        "name_ru": "Огнеупорность",
+        "name_en": "Fire Protection",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Огнеупорность I",
+            "display_en": "Fire Protection I",
+            "aliases": [
+              "Огнеупорность 1",
+              "Fire Protection 1",
+              "Огнеупорность i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Огнеупорность II",
+            "display_en": "Fire Protection II",
+            "aliases": [
+              "Огнеупорность 2",
+              "Fire Protection 2",
+              "Огнеупорность ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Огнеупорность III",
+            "display_en": "Fire Protection III",
+            "aliases": [
+              "Огнеупорность 3",
+              "Fire Protection 3",
+              "Огнеупорность iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Огнеупорность IV",
+            "display_en": "Fire Protection IV",
+            "aliases": [
+              "Огнеупорность 4",
+              "Fire Protection 4",
+              "Огнеупорность iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:feather_falling",
+        "name_ru": "Невесомость",
+        "name_en": "Feather Falling",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Невесомость I",
+            "display_en": "Feather Falling I",
+            "aliases": [
+              "Невесомость 1",
+              "Feather Falling 1",
+              "Невесомость i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Невесомость II",
+            "display_en": "Feather Falling II",
+            "aliases": [
+              "Невесомость 2",
+              "Feather Falling 2",
+              "Невесомость ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Невесомость III",
+            "display_en": "Feather Falling III",
+            "aliases": [
+              "Невесомость 3",
+              "Feather Falling 3",
+              "Невесомость iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Невесомость IV",
+            "display_en": "Feather Falling IV",
+            "aliases": [
+              "Невесомость 4",
+              "Feather Falling 4",
+              "Невесомость iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:blast_protection",
+        "name_ru": "Взрывоустойчивость",
+        "name_en": "Blast Protection",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Взрывоустойчивость I",
+            "display_en": "Blast Protection I",
+            "aliases": [
+              "Взрывоустойчивость 1",
+              "Blast Protection 1",
+              "Взрывоустойчивость i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Взрывоустойчивость II",
+            "display_en": "Blast Protection II",
+            "aliases": [
+              "Взрывоустойчивость 2",
+              "Blast Protection 2",
+              "Взрывоустойчивость ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Взрывоустойчивость III",
+            "display_en": "Blast Protection III",
+            "aliases": [
+              "Взрывоустойчивость 3",
+              "Blast Protection 3",
+              "Взрывоустойчивость iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Взрывоустойчивость IV",
+            "display_en": "Blast Protection IV",
+            "aliases": [
+              "Взрывоустойчивость 4",
+              "Blast Protection 4",
+              "Взрывоустойчивость iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:projectile_protection",
+        "name_ru": "Защита от снарядов",
+        "name_en": "Projectile Protection",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Защита от снарядов I",
+            "display_en": "Projectile Protection I",
+            "aliases": [
+              "Защита от снарядов 1",
+              "Projectile Protection 1",
+              "Защита от снарядов i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Защита от снарядов II",
+            "display_en": "Projectile Protection II",
+            "aliases": [
+              "Защита от снарядов 2",
+              "Projectile Protection 2",
+              "Защита от снарядов ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Защита от снарядов III",
+            "display_en": "Projectile Protection III",
+            "aliases": [
+              "Защита от снарядов 3",
+              "Projectile Protection 3",
+              "Защита от снарядов iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Защита от снарядов IV",
+            "display_en": "Projectile Protection IV",
+            "aliases": [
+              "Защита от снарядов 4",
+              "Projectile Protection 4",
+              "Защита от снарядов iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:respiration",
+        "name_ru": "Подводное дыхание",
+        "name_en": "Respiration",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Подводное дыхание I",
+            "display_en": "Respiration I",
+            "aliases": [
+              "Подводное дыхание 1",
+              "Respiration 1",
+              "Подводное дыхание i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Подводное дыхание II",
+            "display_en": "Respiration II",
+            "aliases": [
+              "Подводное дыхание 2",
+              "Respiration 2",
+              "Подводное дыхание ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Подводное дыхание III",
+            "display_en": "Respiration III",
+            "aliases": [
+              "Подводное дыхание 3",
+              "Respiration 3",
+              "Подводное дыхание iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:aqua_affinity",
+        "name_ru": "Подводник",
+        "name_en": "Aqua Affinity",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Подводник I",
+            "display_en": "Aqua Affinity I",
+            "aliases": [
+              "Подводник 1",
+              "Aqua Affinity 1",
+              "Подводник i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:thorns",
+        "name_ru": "Шипы",
+        "name_en": "Thorns",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Шипы I",
+            "display_en": "Thorns I",
+            "aliases": [
+              "Шипы 1",
+              "Thorns 1",
+              "Шипы i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Шипы II",
+            "display_en": "Thorns II",
+            "aliases": [
+              "Шипы 2",
+              "Thorns 2",
+              "Шипы ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Шипы III",
+            "display_en": "Thorns III",
+            "aliases": [
+              "Шипы 3",
+              "Thorns 3",
+              "Шипы iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:depth_strider",
+        "name_ru": "Подводная ходьба",
+        "name_en": "Depth Strider",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Подводная ходьба I",
+            "display_en": "Depth Strider I",
+            "aliases": [
+              "Подводная ходьба 1",
+              "Depth Strider 1",
+              "Подводная ходьба i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Подводная ходьба II",
+            "display_en": "Depth Strider II",
+            "aliases": [
+              "Подводная ходьба 2",
+              "Depth Strider 2",
+              "Подводная ходьба ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Подводная ходьба III",
+            "display_en": "Depth Strider III",
+            "aliases": [
+              "Подводная ходьба 3",
+              "Depth Strider 3",
+              "Подводная ходьба iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:frost_walker",
+        "name_ru": "Ледоход",
+        "name_en": "Frost Walker",
+        "max_level_survival": 2,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Ледоход I",
+            "display_en": "Frost Walker I",
+            "aliases": [
+              "Ледоход 1",
+              "Frost Walker 1",
+              "Ледоход i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Ледоход II",
+            "display_en": "Frost Walker II",
+            "aliases": [
+              "Ледоход 2",
+              "Frost Walker 2",
+              "Ледоход ii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:binding_curse",
+        "name_ru": "Проклятие несъёмности",
+        "name_en": "Curse of Binding",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Проклятие несъёмности I",
+            "display_en": "Curse of Binding I",
+            "aliases": [
+              "Проклятие несъёмности 1",
+              "Curse of Binding 1",
+              "Проклятие несъёмности i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:sharpness",
+        "name_ru": "Острота",
+        "name_en": "Sharpness",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Острота I",
+            "display_en": "Sharpness I",
+            "aliases": [
+              "Острота 1",
+              "Sharpness 1",
+              "Острота i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Острота II",
+            "display_en": "Sharpness II",
+            "aliases": [
+              "Острота 2",
+              "Sharpness 2",
+              "Острота ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Острота III",
+            "display_en": "Sharpness III",
+            "aliases": [
+              "Острота 3",
+              "Sharpness 3",
+              "Острота iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Острота IV",
+            "display_en": "Sharpness IV",
+            "aliases": [
+              "Острота 4",
+              "Sharpness 4",
+              "Острота iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Острота V",
+            "display_en": "Sharpness V",
+            "aliases": [
+              "Острота 5",
+              "Sharpness 5",
+              "Острота v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:smite",
+        "name_ru": "Небесная кара",
+        "name_en": "Smite",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Небесная кара I",
+            "display_en": "Smite I",
+            "aliases": [
+              "Небесная кара 1",
+              "Smite 1",
+              "Небесная кара i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Небесная кара II",
+            "display_en": "Smite II",
+            "aliases": [
+              "Небесная кара 2",
+              "Smite 2",
+              "Небесная кара ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Небесная кара III",
+            "display_en": "Smite III",
+            "aliases": [
+              "Небесная кара 3",
+              "Smite 3",
+              "Небесная кара iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Небесная кара IV",
+            "display_en": "Smite IV",
+            "aliases": [
+              "Небесная кара 4",
+              "Smite 4",
+              "Небесная кара iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Небесная кара V",
+            "display_en": "Smite V",
+            "aliases": [
+              "Небесная кара 5",
+              "Smite 5",
+              "Небесная кара v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:bane_of_arthropods",
+        "name_ru": "Бич членистоногих",
+        "name_en": "Bane of Arthropods",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Бич членистоногих I",
+            "display_en": "Bane of Arthropods I",
+            "aliases": [
+              "Бич членистоногих 1",
+              "Bane of Arthropods 1",
+              "Бич членистоногих i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Бич членистоногих II",
+            "display_en": "Bane of Arthropods II",
+            "aliases": [
+              "Бич членистоногих 2",
+              "Bane of Arthropods 2",
+              "Бич членистоногих ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Бич членистоногих III",
+            "display_en": "Bane of Arthropods III",
+            "aliases": [
+              "Бич членистоногих 3",
+              "Bane of Arthropods 3",
+              "Бич членистоногих iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Бич членистоногих IV",
+            "display_en": "Bane of Arthropods IV",
+            "aliases": [
+              "Бич членистоногих 4",
+              "Bane of Arthropods 4",
+              "Бич членистоногих iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Бич членистоногих V",
+            "display_en": "Bane of Arthropods V",
+            "aliases": [
+              "Бич членистоногих 5",
+              "Bane of Arthropods 5",
+              "Бич членистоногих v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:knockback",
+        "name_ru": "Отбрасывание",
+        "name_en": "Knockback",
+        "max_level_survival": 2,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Отбрасывание I",
+            "display_en": "Knockback I",
+            "aliases": [
+              "Отбрасывание 1",
+              "Knockback 1",
+              "Отбрасывание i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Отбрасывание II",
+            "display_en": "Knockback II",
+            "aliases": [
+              "Отбрасывание 2",
+              "Knockback 2",
+              "Отбрасывание ii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:fire_aspect",
+        "name_ru": "Заговор огня",
+        "name_en": "Fire Aspect",
+        "max_level_survival": 2,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Заговор огня I",
+            "display_en": "Fire Aspect I",
+            "aliases": [
+              "Заговор огня 1",
+              "Fire Aspect 1",
+              "Заговор огня i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Заговор огня II",
+            "display_en": "Fire Aspect II",
+            "aliases": [
+              "Заговор огня 2",
+              "Fire Aspect 2",
+              "Заговор огня ii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:looting",
+        "name_ru": "Добыча",
+        "name_en": "Looting",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Добыча I",
+            "display_en": "Looting I",
+            "aliases": [
+              "Добыча 1",
+              "Looting 1",
+              "Добыча i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Добыча II",
+            "display_en": "Looting II",
+            "aliases": [
+              "Добыча 2",
+              "Looting 2",
+              "Добыча ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Добыча III",
+            "display_en": "Looting III",
+            "aliases": [
+              "Добыча 3",
+              "Looting 3",
+              "Добыча iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:sweeping_edge",
+        "name_ru": "Разящий клинок",
+        "name_en": "Sweeping Edge",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Разящий клинок I",
+            "display_en": "Sweeping Edge I",
+            "aliases": [
+              "Разящий клинок 1",
+              "Sweeping Edge 1",
+              "Разящий клинок i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Разящий клинок II",
+            "display_en": "Sweeping Edge II",
+            "aliases": [
+              "Разящий клинок 2",
+              "Sweeping Edge 2",
+              "Разящий клинок ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Разящий клинок III",
+            "display_en": "Sweeping Edge III",
+            "aliases": [
+              "Разящий клинок 3",
+              "Sweeping Edge 3",
+              "Разящий клинок iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:efficiency",
+        "name_ru": "Эффективность",
+        "name_en": "Efficiency",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Эффективность I",
+            "display_en": "Efficiency I",
+            "aliases": [
+              "Эффективность 1",
+              "Efficiency 1",
+              "Эффективность i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Эффективность II",
+            "display_en": "Efficiency II",
+            "aliases": [
+              "Эффективность 2",
+              "Efficiency 2",
+              "Эффективность ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Эффективность III",
+            "display_en": "Efficiency III",
+            "aliases": [
+              "Эффективность 3",
+              "Efficiency 3",
+              "Эффективность iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Эффективность IV",
+            "display_en": "Efficiency IV",
+            "aliases": [
+              "Эффективность 4",
+              "Efficiency 4",
+              "Эффективность iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Эффективность V",
+            "display_en": "Efficiency V",
+            "aliases": [
+              "Эффективность 5",
+              "Efficiency 5",
+              "Эффективность v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:silk_touch",
+        "name_ru": "Шёлковое касание",
+        "name_en": "Silk Touch",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Шёлковое касание I",
+            "display_en": "Silk Touch I",
+            "aliases": [
+              "Шёлковое касание 1",
+              "Silk Touch 1",
+              "Шёлковое касание i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:unbreaking",
+        "name_ru": "Прочность",
+        "name_en": "Unbreaking",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Прочность I",
+            "display_en": "Unbreaking I",
+            "aliases": [
+              "Прочность 1",
+              "Unbreaking 1",
+              "Прочность i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Прочность II",
+            "display_en": "Unbreaking II",
+            "aliases": [
+              "Прочность 2",
+              "Unbreaking 2",
+              "Прочность ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Прочность III",
+            "display_en": "Unbreaking III",
+            "aliases": [
+              "Прочность 3",
+              "Unbreaking 3",
+              "Прочность iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:fortune",
+        "name_ru": "Удача",
+        "name_en": "Fortune",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Удача I",
+            "display_en": "Fortune I",
+            "aliases": [
+              "Удача 1",
+              "Fortune 1",
+              "Удача i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Удача II",
+            "display_en": "Fortune II",
+            "aliases": [
+              "Удача 2",
+              "Fortune 2",
+              "Удача ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Удача III",
+            "display_en": "Fortune III",
+            "aliases": [
+              "Удача 3",
+              "Fortune 3",
+              "Удача iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:power",
+        "name_ru": "Сила",
+        "name_en": "Power",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Сила I",
+            "display_en": "Power I",
+            "aliases": [
+              "Сила 1",
+              "Power 1",
+              "Сила i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Сила II",
+            "display_en": "Power II",
+            "aliases": [
+              "Сила 2",
+              "Power 2",
+              "Сила ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Сила III",
+            "display_en": "Power III",
+            "aliases": [
+              "Сила 3",
+              "Power 3",
+              "Сила iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Сила IV",
+            "display_en": "Power IV",
+            "aliases": [
+              "Сила 4",
+              "Power 4",
+              "Сила iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Сила V",
+            "display_en": "Power V",
+            "aliases": [
+              "Сила 5",
+              "Power 5",
+              "Сила v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:punch",
+        "name_ru": "Откидывание",
+        "name_en": "Punch",
+        "max_level_survival": 2,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Откидывание I",
+            "display_en": "Punch I",
+            "aliases": [
+              "Откидывание 1",
+              "Punch 1",
+              "Откидывание i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Откидывание II",
+            "display_en": "Punch II",
+            "aliases": [
+              "Откидывание 2",
+              "Punch 2",
+              "Откидывание ii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:flame",
+        "name_ru": "Воспламенение",
+        "name_en": "Flame",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Воспламенение I",
+            "display_en": "Flame I",
+            "aliases": [
+              "Воспламенение 1",
+              "Flame 1",
+              "Воспламенение i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:infinity",
+        "name_ru": "Бесконечность",
+        "name_en": "Infinity",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Бесконечность I",
+            "display_en": "Infinity I",
+            "aliases": [
+              "Бесконечность 1",
+              "Infinity 1",
+              "Бесконечность i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:luck_of_the_sea",
+        "name_ru": "Морская удача",
+        "name_en": "Luck of the Sea",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Морская удача I",
+            "display_en": "Luck of the Sea I",
+            "aliases": [
+              "Морская удача 1",
+              "Luck of the Sea 1",
+              "Морская удача i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Морская удача II",
+            "display_en": "Luck of the Sea II",
+            "aliases": [
+              "Морская удача 2",
+              "Luck of the Sea 2",
+              "Морская удача ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Морская удача III",
+            "display_en": "Luck of the Sea III",
+            "aliases": [
+              "Морская удача 3",
+              "Luck of the Sea 3",
+              "Морская удача iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:lure",
+        "name_ru": "Приманка",
+        "name_en": "Lure",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Приманка I",
+            "display_en": "Lure I",
+            "aliases": [
+              "Приманка 1",
+              "Lure 1",
+              "Приманка i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Приманка II",
+            "display_en": "Lure II",
+            "aliases": [
+              "Приманка 2",
+              "Lure 2",
+              "Приманка ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Приманка III",
+            "display_en": "Lure III",
+            "aliases": [
+              "Приманка 3",
+              "Lure 3",
+              "Приманка iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:loyalty",
+        "name_ru": "Верность",
+        "name_en": "Loyalty",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Верность I",
+            "display_en": "Loyalty I",
+            "aliases": [
+              "Верность 1",
+              "Loyalty 1",
+              "Верность i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Верность II",
+            "display_en": "Loyalty II",
+            "aliases": [
+              "Верность 2",
+              "Loyalty 2",
+              "Верность ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Верность III",
+            "display_en": "Loyalty III",
+            "aliases": [
+              "Верность 3",
+              "Loyalty 3",
+              "Верность iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:impaling",
+        "name_ru": "Пронзатель",
+        "name_en": "Impaling",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Пронзатель I",
+            "display_en": "Impaling I",
+            "aliases": [
+              "Пронзатель 1",
+              "Impaling 1",
+              "Пронзатель i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Пронзатель II",
+            "display_en": "Impaling II",
+            "aliases": [
+              "Пронзатель 2",
+              "Impaling 2",
+              "Пронзатель ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Пронзатель III",
+            "display_en": "Impaling III",
+            "aliases": [
+              "Пронзатель 3",
+              "Impaling 3",
+              "Пронзатель iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Пронзатель IV",
+            "display_en": "Impaling IV",
+            "aliases": [
+              "Пронзатель 4",
+              "Impaling 4",
+              "Пронзатель iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Пронзатель V",
+            "display_en": "Impaling V",
+            "aliases": [
+              "Пронзатель 5",
+              "Impaling 5",
+              "Пронзатель v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:riptide",
+        "name_ru": "Тягун",
+        "name_en": "Riptide",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Тягун I",
+            "display_en": "Riptide I",
+            "aliases": [
+              "Тягун 1",
+              "Riptide 1",
+              "Тягун i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Тягун II",
+            "display_en": "Riptide II",
+            "aliases": [
+              "Тягун 2",
+              "Riptide 2",
+              "Тягун ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Тягун III",
+            "display_en": "Riptide III",
+            "aliases": [
+              "Тягун 3",
+              "Riptide 3",
+              "Тягун iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:channeling",
+        "name_ru": "Громовержец",
+        "name_en": "Channeling",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Громовержец I",
+            "display_en": "Channeling I",
+            "aliases": [
+              "Громовержец 1",
+              "Channeling 1",
+              "Громовержец i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:multishot",
+        "name_ru": "Тройной выстрел",
+        "name_en": "Multishot",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Тройной выстрел I",
+            "display_en": "Multishot I",
+            "aliases": [
+              "Тройной выстрел 1",
+              "Multishot 1",
+              "Тройной выстрел i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:quick_charge",
+        "name_ru": "Быстрая перезарядка",
+        "name_en": "Quick Charge",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Быстрая перезарядка I",
+            "display_en": "Quick Charge I",
+            "aliases": [
+              "Быстрая перезарядка 1",
+              "Quick Charge 1",
+              "Быстрая перезарядка i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Быстрая перезарядка II",
+            "display_en": "Quick Charge II",
+            "aliases": [
+              "Быстрая перезарядка 2",
+              "Quick Charge 2",
+              "Быстрая перезарядка ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Быстрая перезарядка III",
+            "display_en": "Quick Charge III",
+            "aliases": [
+              "Быстрая перезарядка 3",
+              "Quick Charge 3",
+              "Быстрая перезарядка iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:piercing",
+        "name_ru": "Пронзающая стрела",
+        "name_en": "Piercing",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Пронзающая стрела I",
+            "display_en": "Piercing I",
+            "aliases": [
+              "Пронзающая стрела 1",
+              "Piercing 1",
+              "Пронзающая стрела i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Пронзающая стрела II",
+            "display_en": "Piercing II",
+            "aliases": [
+              "Пронзающая стрела 2",
+              "Piercing 2",
+              "Пронзающая стрела ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Пронзающая стрела III",
+            "display_en": "Piercing III",
+            "aliases": [
+              "Пронзающая стрела 3",
+              "Piercing 3",
+              "Пронзающая стрела iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Пронзающая стрела IV",
+            "display_en": "Piercing IV",
+            "aliases": [
+              "Пронзающая стрела 4",
+              "Piercing 4",
+              "Пронзающая стрела iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:mending",
+        "name_ru": "Починка",
+        "name_en": "Mending",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Починка I",
+            "display_en": "Mending I",
+            "aliases": [
+              "Починка 1",
+              "Mending 1",
+              "Починка i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:vanishing_curse",
+        "name_ru": "Проклятие утраты",
+        "name_en": "Curse of Vanishing",
+        "max_level_survival": 1,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Проклятие утраты I",
+            "display_en": "Curse of Vanishing I",
+            "aliases": [
+              "Проклятие утраты 1",
+              "Curse of Vanishing 1",
+              "Проклятие утраты i"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:soul_speed",
+        "name_ru": "Скорость души",
+        "name_en": "Soul Speed",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Скорость души I",
+            "display_en": "Soul Speed I",
+            "aliases": [
+              "Скорость души 1",
+              "Soul Speed 1",
+              "Скорость души i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Скорость души II",
+            "display_en": "Soul Speed II",
+            "aliases": [
+              "Скорость души 2",
+              "Soul Speed 2",
+              "Скорость души ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Скорость души III",
+            "display_en": "Soul Speed III",
+            "aliases": [
+              "Скорость души 3",
+              "Soul Speed 3",
+              "Скорость души iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:swift_sneak",
+        "name_ru": "Проворство",
+        "name_en": "Swift Sneak",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Проворство I",
+            "display_en": "Swift Sneak I",
+            "aliases": [
+              "Проворство 1",
+              "Swift Sneak 1",
+              "Проворство i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Проворство II",
+            "display_en": "Swift Sneak II",
+            "aliases": [
+              "Проворство 2",
+              "Swift Sneak 2",
+              "Проворство ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Проворство III",
+            "display_en": "Swift Sneak III",
+            "aliases": [
+              "Проворство 3",
+              "Swift Sneak 3",
+              "Проворство iii"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:density",
+        "name_ru": "Плотность",
+        "name_en": "Density",
+        "max_level_survival": 5,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Плотность I",
+            "display_en": "Density I",
+            "aliases": [
+              "Плотность 1",
+              "Density 1",
+              "Плотность i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Плотность II",
+            "display_en": "Density II",
+            "aliases": [
+              "Плотность 2",
+              "Density 2",
+              "Плотность ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Плотность III",
+            "display_en": "Density III",
+            "aliases": [
+              "Плотность 3",
+              "Density 3",
+              "Плотность iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Плотность IV",
+            "display_en": "Density IV",
+            "aliases": [
+              "Плотность 4",
+              "Density 4",
+              "Плотность iv"
+            ]
+          },
+          {
+            "level": 5,
+            "roman": "V",
+            "display_ru": "Плотность V",
+            "display_en": "Density V",
+            "aliases": [
+              "Плотность 5",
+              "Density 5",
+              "Плотность v"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:breach",
+        "name_ru": "Пробитие",
+        "name_en": "Breach",
+        "max_level_survival": 4,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Пробитие I",
+            "display_en": "Breach I",
+            "aliases": [
+              "Пробитие 1",
+              "Breach 1",
+              "Пробитие i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Пробитие II",
+            "display_en": "Breach II",
+            "aliases": [
+              "Пробитие 2",
+              "Breach 2",
+              "Пробитие ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Пробитие III",
+            "display_en": "Breach III",
+            "aliases": [
+              "Пробитие 3",
+              "Breach 3",
+              "Пробитие iii"
+            ]
+          },
+          {
+            "level": 4,
+            "roman": "IV",
+            "display_ru": "Пробитие IV",
+            "display_en": "Breach IV",
+            "aliases": [
+              "Пробитие 4",
+              "Breach 4",
+              "Пробитие iv"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "minecraft:enchanted_book",
+        "stored_enchantment_id": "minecraft:wind_burst",
+        "name_ru": "Порыв ветра",
+        "name_en": "Wind Burst",
+        "max_level_survival": 3,
+        "levels": [
+          {
+            "level": 1,
+            "roman": "I",
+            "display_ru": "Порыв ветра I",
+            "display_en": "Wind Burst I",
+            "aliases": [
+              "Порыв ветра 1",
+              "Wind Burst 1",
+              "Порыв ветра i"
+            ]
+          },
+          {
+            "level": 2,
+            "roman": "II",
+            "display_ru": "Порыв ветра II",
+            "display_en": "Wind Burst II",
+            "aliases": [
+              "Порыв ветра 2",
+              "Wind Burst 2",
+              "Порыв ветра ii"
+            ]
+          },
+          {
+            "level": 3,
+            "roman": "III",
+            "display_ru": "Порыв ветра III",
+            "display_en": "Wind Burst III",
+            "aliases": [
+              "Порыв ветра 3",
+              "Wind Burst 3",
+              "Порыв ветра iii"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

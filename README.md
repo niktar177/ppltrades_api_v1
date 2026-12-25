@@ -2,7 +2,7 @@
 
 Python-библиотека для работы с API [PPLTrades](https://ppltrades.pages.dev).
 
-Только стандартная библиотека (`urllib`, `json`, `uuid`) — **без внешних зависимостей**. Достаточно положить пакет в проект.
+Только стандартная библиотека (`urllib`, `json`, `uuid`) — **без внешних зависимостей**. Достаточно положить пакет `ppltrades/` в проект.
 
 - Все эндпоинты API: публичные и приватные.
 - Типизированные модели вместо сырых словарей.
@@ -13,6 +13,11 @@ Python-библиотека для работы с API [PPLTrades](https://ppltr
 - Конверсия цен (за N штук, в алмазные блоки, обратные функции).
 - Доступ ко всем табличкам (`signListings`) с текстом и координатами.
 - Локальная синхронизация рынка через `/v1/market/changes`.
+- Анализ сырых табличек: `RawAnalyzer`, `detect_seller`, парсер количества/цены.
+- Скачивание и разбор всех табличек: `raw_file`.
+- Офлайн-очередь наблюдений: `ObservationQueue`.
+- Поддержка протокола наблюдений v3.
+- Прайс-лист с поддержкой окон статистики (`PriceStats` / `PriceWindow`).
 
 ---
 
@@ -27,6 +32,8 @@ Python-библиотека для работы с API [PPLTrades](https://ppltr
   - [История и аналитика](#история-и-аналитика)
   - [Рынок и сводки](#рынок-и-сводки)
 - [Конверсия цен](#конверсия-цен)
+- [Анализ табличек](#анализ-табличек)
+- [Скачивание всех табличек](#скачивание-всех-табличек)
 - [Синхронизация рынка](#синхронизация-рынка)
 - [Приватный API](#приватный-api)
   - [Магазин](#магазин)
@@ -36,15 +43,17 @@ Python-библиотека для работы с API [PPLTrades](https://ppltr
 - [Ошибки](#ошибки)
 - [Лимиты и ретраи](#лимиты-и-ретраи)
 - [Модели данных](#модели-данных)
+- [Тесты](#тесты)
 - [Полный пример](#полный-пример)
 - [Структура пакета](#структура-пакета)
 - [Покрытие API](#покрытие-api)
+- [Важные предупреждения](#важные-предупреждения)
 
 ---
 
 ## Установка
 
-Скопируйте папку `ppltrades/` в корень проекта. Всё.
+Скопируйте папку `ppltrades/` в корень проекта.
 
 ```python
 from ppltrades import PPLTradesClient
@@ -57,13 +66,15 @@ from ppltrades import PPLTradesClient
 ## Быстрый старт
 
 ```python
-from ppltrades import PPLTradesClient
+from ppltrades import PPLTradesClient, price_per_n, format_per_n
 
 # Публичные данные — без ключа
 c = PPLTradesClient()
 
 prices = c.prices()
-print(prices.items["redstone"])            # цена за 1 шт в алмазах
+stats = prices.items["redstone"]
+price = stats.as_float() if hasattr(stats, "as_float") else stats
+print(price, price_per_n(price), format_per_n(price))
 
 for lot in c.iter_listings("redstone"):    # автопагинация
     print(lot.seller, lot.price, lot.count)
@@ -114,12 +125,23 @@ c = PPLTradesClient(api_key="секрет", config=config)
 
 Прайс-лист.
 
+Сервер отдаёт статистику по окнам (`day`, `week`, `day_prev`, `week_prev`, ...). Каждый элемент `items` — это `PriceStats` (или `float`, если формат упрощённый).
+
 ```python
 p = c.prices()
-p.generated_at    # Unix-время формирования
-p.unit            # "diamond"
-p.items           # {"stone": 0.5, "redstone": 0.0078125, ...}
+p.generated_at     # Unix-время формирования
+p.unit             # например, "diamond_per_item"
+p.items            # {"stone": PriceStats(...), "redstone": PriceStats(...), ...}
+
+stats = p.items["redstone"]       # PriceStats
+stats.windows                     # {"day": PriceWindow(...), "week": PriceWindow(...), ...}
+stats.window("week").avg          # 0.0276786
+stats.window("day").median        # 0.015625
+stats.as_float()                  # первое доступное значение (week → day → ...)
+stats.as_float(field="median")    # предпочитать median
 ```
+
+`PriceStats.as_float(prefer=..., field="avg")` выбирает одно число: идёт по окнам из `prefer`, внутри окна берёт `field`, затем `median`, затем `min`.
 
 #### `client.listings(key, limit=200, cursor=None) -> ListingsResponse`
 
@@ -156,7 +178,7 @@ h = c.listing_history(
 
 ### Таблички
 
-`signListings` — предложения, известные только по табличкам. **Остаток неизвестен.** Точная структура полей в документации API не детализирована, поэтому парсер гибкий: понимает `signs`/`lines`, плоский вид `['a','b','c','d']` и вложенный `[['a','b','c','d'], ...]`. Каждая табличка нормализуется до ровно 4 строк.
+`signListings` — предложения, известные только по табличкам. **Остаток неизвестен.** Точная структура полей в документации API не детализирована, поэтому парсер гибкий: понимает `signs`/`lines`, плоский вид `['a','b','c','d']` и вложенный `[['a','b','c','d'], ...]`. Каждая табличка нормализуется до ровно 4 строк. Если сервер не заполнил `seller`, он извлекается через `detect_seller`.
 
 #### `client.sign_listings(key, limit=200, cursor=None) -> (list[SignListing], next_cursor)`
 
@@ -299,6 +321,79 @@ for lot in c.iter_listings("redstone"):
 
 ---
 
+## Анализ табличек
+
+Модуль `ppltrades.detect` извлекает поля, которые API не заполняет: товар по тексту таблички, продавца, количество и цену.
+
+```python
+from ppltrades import RawAnalyzer, detect_seller
+
+a = RawAnalyzer("signs_cache.json")
+
+a.item(7, 1, -85)          # ['redstone']
+a.categories("redstone")   # ['blocks'] / [] если нет
+a.price(7, 1, -85)         # цена от сервера или None
+a.seller(7, 1, -85)        # 'Steve' / 'МОРОКА' / None
+
+full = a.full(7, 1, -85)   # подробный dict
+all_records = a.all()      # список по всем записям кэша
+```
+
+`RawAnalyzer.full()` возвращает:
+
+- `items`, `item_candidates`, `categories`;
+- `seller`, `lines`;
+- `server_price`;
+- `price_parsed`: `qty`, `qty_unit`, `qty_num`, `price_diamonds`, `price_line`, `computed`, `rel_diff`;
+- `is_potion` / `is_book`, `potion_info` / `book_info`;
+- `meta`: `max_stack`, `pack_size`, `pack_price`, `last_seen`, `stock_unknown`, `sign_index`, `reporters`, `count`.
+
+Формат кэша `signs_cache.json` — словарь `{key: [records...]}` или список записей; запись содержит `x`, `y`, `z`, `signs`, `price`, `key`, `raw`.
+
+Парсер количества/цены (`parse_qty_price`, `resolve_qty`) понимает:
+
+- количество: `шт`, `стак`, `слот`, `шб`/`шалкер`;
+- цену: `алм` (алмазы), `аб`/`блок` (алмазные блоки);
+- `maxStack` из `raw` (по умолчанию 64), `SHULKER_SLOTS = 27`;
+- десятичные числа с точкой (и с запятой, если применён фикс нормализации: `1,5` → `1.5`).
+
+`detect_seller(lines)`:
+
+- если в любой строке встречается «морока» (кириллица, без учёта регистра) — возвращает `МОРОКА` (кириллицей, не переводит в латиницу);
+- иначе идёт по строкам с конца и берёт последнее слово из `[A-Za-z0-9_]+` в последней непустой строке, где оно есть;
+- если ничего не найдено — `None`.
+
+---
+
+## Скачивание всех табличек
+
+`raw_file()` скачивает `signListings` по всем ключам из `/v1/prices`, кэширует в `signs_cache.json`, разбирает каждую запись через `RawAnalyzer` и пишет `raw_{currency}.json`.
+
+```python
+from ppltrades import raw_file
+
+result = raw_file(
+    cd="data_raw",       # каталог для файлов; пусто — каталог вызывающего скрипта
+    quantity=64,         # для пересчёта цены (db/dm)
+    currency="db",       # "db" — алмазные блоки, "dm" — алмазы
+    verbose=True,
+    force_refresh=False,
+)
+print(result)
+```
+
+Возвращает dict: `completed`, `total`, `with_items`, `with_categories`, `potions`, `books`, `price_matched`, `errors`, `output_path`, `cache_path`, `errors_path`.
+
+Файлы:
+
+- `signs_cache.json` — кэш сырых табличек (можно докачивать);
+- `raw_db.json` / `raw_dm.json` — разобранные записи + `price_converted`;
+- `raw_errors.json` — записи без распознанных товаров.
+
+> ⚠️ `raw_file()` может быть долгим: 1+ запрос на товар. Запускайте осознанно. `_caller_dir()` рассчитан на прямой вызов из скрипта; если оборачиваете в функцию — передавайте `cd` явно.
+
+---
+
 ## Синхронизация рынка
 
 `MarketSync` применяет поток `/v1/market/changes` к локальной базе. Это правильный способ держать актуальную картину без перекачивания всех лотов.
@@ -330,6 +425,8 @@ for lot in sync.iter_lots():
 3. Каждое изменение применяется: `upsert` — полная замена, `remove` — удаление.
 4. Курсор сохраняется **после применения всей страницы**.
 5. При следующем запуске опрос идёт с сохранённого курсора.
+6. Если `has_more=True`, но курсор не изменился (пустая страница без прогресса) — цикл прерывается (защита от зацикливания).
+7. `LocalMarket.load` приводит координаты и курсор к `int`, даже если в JSON они оказались строками.
 
 ### Ключ бочки
 
@@ -440,6 +537,13 @@ for o in resp.outcomes:
 | `empty` | `True` — бочка пуста/осталась только оплата. **Только если реально открывали** |
 | `capture_clock`, `capture_ms`, `age_ms` | Поля протокола v3 |
 
+Валидация перед отправкой:
+
+- `capture_clock` требует `capture_ms` и (`age_ms` или `captured_at`);
+- `capture_ms` без `capture_clock` — ошибка;
+- `age_ms` без `capture_clock` — ошибка;
+- число отчётов — от 1 до 50.
+
 **Outcomes:**
 
 - `processed` — обработано. Убрать из очереди. **Не гарантирует публикацию цены.**
@@ -449,17 +553,23 @@ for o in resp.outcomes:
 
 #### `ObservationQueue` — офлайн-очередь
 
-Автоматически обрабатывает outcomes и оставляет только `retry`.
+Автоматически обрабатывает outcomes и оставляет только `retry` (или элементы, отсутствующие в `outcomes`).
 
 ```python
-from ppltrades import ObservationReport
-from ppltrades.observations import ObservationQueue
+from ppltrades import ObservationReport, ObservationQueue
 
 queue = ObservationQueue(c.observations, server="mc.pepeland.net")
 queue.add(ObservationReport(...))
 queue.add(ObservationReport(...))
 outcomes = queue.flush()
 ```
+
+Поведение `flush()`:
+
+- `processed` / `duplicate` / `rejected` — удаляются из очереди;
+- `retry` или отсутствие ID в `outcomes` — остаются для следующего вызова;
+- отправка идёт пачками до 50;
+- если после батча очередь не уменьшилась (например, сервер вернул пустые `outcomes`) — `flush()` выходит, чтобы не зациклиться.
 
 Если задан `captured_at`, возраст (`age` / `ageMs`) пересчитается автоматически при каждой отправке — удобно для retry.
 
@@ -636,15 +746,39 @@ except PPLTradesError as e:
 
 ### `PricesResponse`
 
-```
+```text
 generated_at: int
 unit: str
-items: Dict[str, float]
+items: Dict[str, Any]   # ключ -> PriceStats или float
+```
+
+### `PriceStats`
+
+```text
+windows: Dict[str, PriceWindow]
+raw: dict
+
+window(name) -> Optional[PriceWindow]
+as_float(prefer=("week", "day", "month", "week_prev", "day_prev", "month_prev"),
+         field="avg") -> Optional[float]
+```
+
+`as_float` выбирает первое доступное значение: в окне берёт `field`, затем `median`, затем `min`.
+
+### `PriceWindow`
+
+```text
+min: Optional[float]
+avg: Optional[float]
+median: Optional[float]
+n: Optional[int]
+sources: Optional[int]
+raw: dict
 ```
 
 ### `Listing`
 
-```
+```text
 world, dimension: str
 x, y, z: int
 seller: Optional[str]
@@ -659,7 +793,7 @@ raw: dict
 
 ### `SignListing`
 
-```
+```text
 world, dimension: str
 x, y, z: int
 lines: List[str]           # 4 строки первой таблички
@@ -673,7 +807,7 @@ raw: dict
 
 ### `ListingsResponse`
 
-```
+```text
 listings: List[Listing]
 sign_listings: List[SignListing]
 next_cursor: Optional[str]
@@ -682,7 +816,7 @@ raw: dict
 
 ### `MarketChange`
 
-```
+```text
 op: str                # "upsert" | "remove"
 world, dimension: str
 x, y, z: int
@@ -697,7 +831,7 @@ last_seen: Optional[int]
 
 ### `MarketChangesPage`
 
-```
+```text
 changes: List[MarketChange]
 next_cursor: int
 has_more: bool
@@ -705,7 +839,7 @@ has_more: bool
 
 ### `Event`
 
-```
+```text
 id: int
 ts: int
 kind: str              # "sale" | "sold_out" | "undercut"
@@ -724,7 +858,7 @@ raw: dict
 
 ### `EventsResponse`
 
-```
+```text
 events: List[Event]
 tracked: Optional[int]
 unread: Optional[int]
@@ -736,7 +870,7 @@ unread: Optional[int]
 
 ### `ObservationResponse`
 
-```
+```text
 accepted, duplicates, unparsed, ignored: int
 ack_version: int
 outcomes: List[ObservationOutcome]
@@ -744,7 +878,7 @@ outcomes: List[ObservationOutcome]
 
 ### `ObservationOutcome`
 
-```
+```text
 observation_id: str
 outcome: str           # "processed" | "duplicate" | "rejected" | "retry"
 reason: Optional[str]
@@ -753,7 +887,7 @@ raw: dict
 
 ### `WalletResponse`
 
-```
+```text
 uuid: str
 units_per_diamond: int
 diamonds: WalletDiamonds
@@ -765,7 +899,7 @@ history_cursor: Optional[str]
 
 ### `WalletDiamonds`
 
-```
+```text
 available: int              # в unitsPerDiamond
 reserved: int               # в unitsPerDiamond
 withdrawable_diamonds: int  # уже в целых алмазах
@@ -773,12 +907,44 @@ withdrawable_diamonds: int  # уже в целых алмазах
 
 ### `Withdrawal`
 
-```
+```text
 id: str
 request_id: str
 diamonds: int
 status: str    # "reserved" | "ready"
 ```
+
+---
+
+## Тесты
+
+В корне проекта (рядом с папкой `ppltrades/`):
+
+```powershell
+python -m unittest test_ppltrades -v
+```
+
+Покрыты:
+
+- транспорт и ретраи (`HttpClient`, `RateLimiter`, `Retry-After`, запрет редиректов);
+- модели (`ObservationReport.to_dict`, v2/v3, `empty`, `captured_at`);
+- `ObservationQueue` (пустые `outcomes`, батчи, `retry`/`rejected`/`duplicate`);
+- `MarketSync` / `LocalMarket` (курсор, неподвижный курсор, пустые страницы, загрузка типов);
+- `PriceStats` / разбор `/v1/prices`;
+- `RawAnalyzer`, `detect_items`, `detect_seller`, `parse_qty_price`, `resolve_qty`;
+- `units`, `urls`, идемпотентность (`RequestIdStore` и генераторы ID);
+- связка `PPLTradesClient` (prices, listings, signListings, market_changes);
+- приватные методы без ключа (`AuthenticationError` без сети).
+
+Тесты не ходят в сеть (везде моки).
+
+Для проверки на реальном публичном API:
+
+```powershell
+python smoke_public.py
+```
+
+Скрипт проходит по публичным маршрутам, печатает краткую сводку, проверяет `RawAnalyzer` на реальных `signListings` и удостоверяется, что приватные методы без ключа дают `AuthenticationError` локально.
 
 ---
 
@@ -842,7 +1008,7 @@ print(c.observations.submit([r]).accepted)
 
 ## Структура пакета
 
-```
+```text
 ppltrades/
 ├── __init__.py              # публичные экспорты
 ├── client.py                # PPLTradesClient — единая точка входа
@@ -859,9 +1025,19 @@ ppltrades/
 ├── shop.py                  # ShopAPI
 ├── observations.py          # ObservationsAPI, ObservationQueue
 ├── wallet.py                # WalletAPI
+├── detect/
+│   ├── __init__.py
+│   ├── analyzer.py          # RawAnalyzer
+│   ├── data.py              # загрузка categories/potions
+│   ├── detect_seller.py     # ник продавца
+│   ├── item.py              # ItemsIndex, detect_items, split_item_names
+│   └── price.py             # parse_qty_price, resolve_qty
+├── tools/
+│   ├── __init__.py
+│   └── raw_file.py          # скачивание и разбор всех табличек
 └── public/
     ├── __init__.py
-    ├── prices.py            # /v1/prices
+    ├── prices.py            # /v1/prices (+ PriceStats)
     ├── listings.py          # /v1/listings, signListings, /v1/listing-history
     ├── history.py           # /v1/history, /v1/analysis
     ├── market.py            # /v1/market/changes
@@ -904,6 +1080,7 @@ ppltrades/
 ## Важные предупреждения
 
 - **Публичные vs приватные.** В публичных маршрутах `key` — это **товар**. Секрет для приватных — только в заголовке `Authorization: Bearer`. Не путайте.
+- **`/v1/prices` отдаёт окна статистики.** Элемент `items[key]` — это `PriceStats`, а не всегда `float`. Используйте `as_float()` или конкретное окно (`stats.window("week").avg`).
 - **`signListings`** — остаток **неизвестен**. Не путайте с обычными лотами, где `count` известен.
 - **«Лот пропал» ≠ «продано».** Мог опустеть, сменить товар или давно не проверяться.
 - **`barrel` в `/v1/api/shop`** — индекс в текущем ответе, не постоянный ID. Между запросами не используйте.
@@ -915,3 +1092,4 @@ ppltrades/
 - **`Retry-After`** — уважайте его при `429`.
 - **`diamonds`** в кошельке — целое положительное число, не дробное.
 - **`withdrawals`** — не перевод на ник; отзыв ключа заявку не отменяет.
+- **`raw_file()`** может выполняться долго (1+ запрос на товар) и расходовать квоту.

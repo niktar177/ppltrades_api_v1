@@ -57,6 +57,15 @@ class ObservationsAPI:
                     raise ObservationError(
                         f"v3: {r.observation_id} требует age_ms или captured_at"
                     )
+            else:
+                if r.capture_ms is not None:
+                    raise ObservationError(
+                        f"{r.observation_id}: capture_ms задан без capture_clock"
+                    )
+                if r.age_ms is not None:
+                    raise ObservationError(
+                        f"{r.observation_id}: age_ms задан без capture_clock"
+                    )
         body: Dict[str, Any] = {
             "modVersion": mod_version,
             "reports": [r.to_dict() for r in reports],
@@ -119,6 +128,8 @@ class ObservationQueue:
             outcomes.extend(resp.outcomes)
             by_id = {o.observation_id: o for o in resp.outcomes}
             retry_present = any(o.outcome == "retry" for o in resp.outcomes)
+
+            before = len(self._pending)
             kept: List[ObservationReport] = []
             for r in self._pending:
                 o = by_id.get(r.observation_id)
@@ -129,6 +140,9 @@ class ObservationQueue:
                 else:
                     kept.append(r)              # retry — оставляем
             self._pending = kept
-            if retry_present:
-                break  # не долбим сервер в цикле
+
+            # Нет прогресса (пустые outcomes, всё осталось в очереди) — выходим,
+            # иначе цикл уйдёт в бесконечный повторный submit.
+            if retry_present or len(self._pending) == before:
+                break
         return outcomes
