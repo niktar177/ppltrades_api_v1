@@ -470,3 +470,4 @@ python smoke_public.py
   `/v1/prices` (`PriceStats`), успешно разбирает реальные `signListings`
   через `RawAnalyzer` и подтверждает, что приватные методы без ключа дают
   `AuthenticationError` локально.
+### Работа не окончена,это временное решение,есть баги
